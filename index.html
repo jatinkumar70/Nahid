@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#fff0f5">
+    <title>For Nahid</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital@0;1&family=Poppins:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        html,
+        body {
+            min-height: 100%
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: #fff0f5;
+            color: #3a2a30;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none
+        }
+
+        #bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden
+        }
+
+        .fh {
+            position: absolute;
+            bottom: -40px;
+            color: #f4a7c0;
+            animation: rise linear forwards
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-110vh) rotate(25deg);
+                opacity: 0
+            }
+        }
+
+        #start {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 54px;
+            color: #993556
+        }
+
+        .sub {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #8a6b75;
+            margin: 4px 0 44px
+        }
+
+        .env {
+            position: relative;
+            width: 270px;
+            height: 175px;
+            animation: wiggle 2.5s ease-in-out infinite
+        }
+
+        @keyframes wiggle {
+
+            0%,
+            45%,
+            60%,
+            100% {
+                transform: rotate(0)
+            }
+
+            50% {
+                transform: rotate(-3deg)
+            }
+
+            55% {
+                transform: rotate(3deg)
+            }
+        }
+
+        .env-back {
+            position: absolute;
+            inset: 0;
+            background: #e98aa9;
+            border-radius: 12px
+        }
+
+        .paper {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            top: 10px;
+            height: 145px;
+            background: #fff;
+            border-radius: 8px;
+            z-index: 1;
+            transition: transform .8s ease .4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: #993556
+        }
+
+        .env-body {
+            position: absolute;
+            inset: 0;
+            background: #f7b6cb;
+            border-radius: 12px;
+            z-index: 2;
+            clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: #ee9bb6;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform .6s ease;
+            z-index: 3
+        }
+
+        .seal {
+            position: absolute;
+            left: 50%;
+            top: 48%;
+            transform: translate(-50%, -50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #b8325f;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 4;
+            transition: opacity .3s
+        }
+
+        .env.open {
+            animation: none
+        }
+
+        .env.open .flap {
+            transform: rotateX(180deg);
+            z-index: 0
+        }
+
+        .env.open .seal {
+            opacity: 0
+        }
+
+        .env.open .paper {
+            transform: translateY(-115px)
+        }
+
+        .tap {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #b8325f;
+            margin-top: 30px;
+            animation: blink 1.4s infinite
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .35
+            }
+        }
+
+        #story {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 5;
+            flex-direction: column;
+            background: #d4537e;
+            transition: background .5s
+        }
+
+        .top {
+            padding: calc(env(safe-area-inset-top) + 12px) 14px 0;
+            position: relative;
+            z-index: 4
+        }
+
+        .bars {
+            display: flex;
+            gap: 4px
+        }
+
+        .bar {
+            flex: 1;
+            height: 3px;
+            background: rgba(255, 255, 255, .4);
+            border-radius: 3px;
+            overflow: hidden
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: #fff;
+            transition: width .35s
+        }
+
+        .who {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            font-size: 14px
+        }
+
+        .av {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #fff;
+            color: #b8325f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500
+        }
+
+        .who small {
+            opacity: .8;
+            font-size: 12px
+        }
+
+        .slides {
+            position: relative;
+            flex: 1
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px 30px 60px;
+            color: #fff;
+            opacity: 0;
+            transform: scale(.96);
+            transition: opacity .45s, transform .45s;
+            pointer-events: none
+        }
+
+        .slide.on {
+            opacity: 1;
+            transform: none
+        }
+
+        .slide p {
+            font-size: 21px;
+            line-height: 1.7
+        }
+
+        .slide .hi {
+            font-family: 'Dancing Script', cursive;
+            font-size: 44px;
+            margin-bottom: 14px
+        }
+
+        .slide .sig {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            margin-top: 10px
+        }
+
+        .tz {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 2
+        }
+
+        #tzL {
+            left: 0;
+            width: 35%
+        }
+
+        #tzR {
+            right: 0;
+            width: 65%
+        }
+
+        .shint {
+            position: absolute;
+            bottom: calc(env(safe-area-inset-bottom) + 22px);
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: rgba(255, 255, 255, .85);
+            animation: blink 1.4s infinite
+        }
+
+        #more {
+            position: relative;
+            z-index: 3;
+            margin-top: 30px;
+            align-self: flex-start;
+            pointer-events: auto
+        }
+
+        #main {
+            display: none;
+            position: relative;
+            z-index: 1;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 60px)
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #993556;
+            margin: 44px 0 4px;
+            text-align: center
+        }
+
+        h2:first-child {
+            margin-top: 0
+        }
+
+        .hint2 {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            font-size: 13px;
+            color: #a8909a;
+            margin-bottom: 16px
+        }
+
+        .btn {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            border: none;
+            border-radius: 40px;
+            padding: 14px 28px;
+            min-height: 48px;
+            background: #fff;
+            color: #b8325f;
+            font-weight: 500
+        }
+
+        .btn:active,
+        .pb:active {
+            transform: scale(.94)
+        }
+
+        .btn.pink {
+            background: #d4537e;
+            color: #fff
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .flip {
+            height: 118px;
+            perspective: 800px
+        }
+
+        .inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform .6s;
+            transform-style: preserve-3d
+        }
+
+        .flip.on .inner {
+            transform: rotateY(180deg)
+        }
+
+        .face {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden
+        }
+
+        .front {
+            background: #fff;
+            border: 1px solid #f4c0d1;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            color: #72243e;
+            font-size: 16px
+        }
+
+        .front small {
+            font-size: 24px;
+            margin-bottom: 4px;
+            color: #d4537e
+        }
+
+        .back {
+            background: #d4537e;
+            color: #fff;
+            transform: rotateY(180deg);
+            font-size: 14px;
+            line-height: 1.5
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #f4c0d1;
+            border-radius: 20px;
+            padding: 22px;
+            text-align: center
+        }
+
+        .q {
+            font-size: 20px;
+            margin-bottom: 22px
+        }
+
+        .btns {
+            position: relative;
+            height: 110px
+        }
+
+        .pb {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            border: none;
+            border-radius: 40px;
+            padding: 14px 28px;
+            min-height: 50px;
+            position: absolute;
+            transition: left .25s ease, top .25s ease
+        }
+
+        #bN {
+            background: #d4537e;
+            color: #fff;
+            left: 6%;
+            top: 0
+        }
+
+        #bJ {
+            background: #fce4ec;
+            color: #993556;
+            left: 54%;
+            top: 0;
+            touch-action: none
+        }
+
+        #pollMsg {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #993556;
+            min-height: 44px;
+            line-height: 1.6
+        }
+
+        .scratch {
+            position: relative;
+            height: 150px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #f4c0d1
+        }
+
+        .secret {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #72243e
+        }
+
+        .secret b {
+            font-family: 'Dancing Script', cursive;
+            font-size: 30px;
+            color: #b8325f;
+            font-weight: 700
+        }
+
+        #sc {
+            position: absolute;
+            inset: 0;
+            touch-action: none;
+            transition: opacity .6s
+        }
+
+        .ow {
+            background: #fff;
+            border: 1px solid #f4c0d1;
+            border-radius: 16px;
+            margin-bottom: 10px;
+            overflow: hidden
+        }
+
+        .owh {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 18px;
+            min-height: 56px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            color: #72243e
+        }
+
+        .owh span {
+            transition: transform .3s;
+            color: #d4537e;
+            font-size: 22px
+        }
+
+        .ow.on .owh span {
+            transform: rotate(45deg)
+        }
+
+        .owb {
+            max-height: 0;
+            transition: max-height .45s ease;
+            padding: 0 18px;
+            font-size: 15px;
+            line-height: 1.75;
+            color: #5a4249
+        }
+
+        .ow.on .owb {
+            max-height: 240px;
+            padding-bottom: 18px
+        }
+
+        .stat {
+            background: #fff;
+            border: 1px solid #f4c0d1;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center
+        }
+
+        .stat span {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: #8a6b75
+        }
+
+        .stat div {
+            font-size: 26px;
+            color: #d4537e;
+            margin-top: 2px
+        }
+
+        .hold {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #fce4ec;
+            border: 2px solid #d4537e;
+            position: relative;
+            overflow: hidden;
+            margin: 6px auto 0;
+            touch-action: none;
+            transition: transform .15s
+        }
+
+        .fill {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 0;
+            background: #d4537e
+        }
+
+        .hicon {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #b8325f;
+            z-index: 1;
+            transition: color .2s
+        }
+
+        .hold.full .hicon {
+            color: #fff
+        }
+
+        #hugMsg {
+            font-family: 'Poppins', sans-serif;
+            margin-top: 14px;
+            color: #8a6b75;
+            font-size: 14px;
+            min-height: 22px;
+            text-align: center
+        }
+
+        .burst {
+            position: fixed;
+            pointer-events: none;
+            color: #d4537e;
+            z-index: 20;
+            animation: fly 1.4s ease-out forwards
+        }
+
+        @keyframes fly {
+            to {
+                transform: translate(var(--x), var(--y)) scale(.4) rotate(40deg);
+                opacity: 0
+            }
+        }
+
+        .end {
+            text-align: center;
+            font-style: italic;
+            color: #8a6b75;
+            margin-top: 40px;
+            font-size: 15px;
+            line-height: 1.8
+        }
+
+        .center {
+            text-align: center;
+            margin-top: 30px
+        }
+    </style>
+</head>
+
+<body>
+    <div id="bg"></div>
+
+    <div id="start" onclick="openEnv()">
+        <div class="title">For Nahid</div>
+        <div class="sub">from your best friend since 2020</div>
+        <div class="env" id="env">
+            <div class="env-back"></div>
+            <div class="paper">hey you &#9829;</div>
+            <div class="env-body"></div>
+            <div class="flap"></div>
+            <div class="seal">&#9829;</div>
+        </div>
+        <div class="tap">tap to open</div>
+    </div>
+
+    <div id="story">
+        <div class="top">
+            <div class="bars" id="bars"></div>
+            <div class="who">
+                <div class="av">J</div>
+                <div>Jatin<br><small>a letter, just for you</small></div>
+            </div>
+        </div>
+        <div class="slides" id="slides">
+            <div class="slide" data-bg="#d4537e">
+                <div class="hi">Dear Nahid,</div>
+                <p>I don't say this enough, mostly because we're always busy arguing about something that doesn't
+                    matter. So I'm writing it down, where you can't interrupt me.</p>
+            </div>
+            <div class="slide" data-bg="#b8325f">
+                <p>Since 2020 you've been the one constant in my days. The daily chats, the daily fights, the daily
+                    laughing at each other until neither of us remembers what we were fighting about.</p>
+                <p style="margin-top:16px">Six years of that. I wouldn't trade a single day.</p>
+            </div>
+            <div class="slide" data-bg="#993556">
+                <p>I've seen you at your lowest, on liver medicine, tired, and still pretending everything was fine.</p>
+                <p style="margin-top:16px">And I've watched you become someone your whole family leans on. You carry so
+                    much, quietly. I notice. I'm so proud of you.</p>
+            </div>
+            <div class="slide" data-bg="#c2547a">
+                <p>Yes, you're short tempered. Yes, you're annoying.</p>
+                <p style="margin-top:16px">You're also one of the kindest people I know. Witty enough to win arguments
+                    even when you're wrong, and kind enough to check on me right after.</p>
+            </div>
+            <div class="slide" data-bg="#b8325f">
+                <p>Thank you for staying. For seeing my worst and not leaving. For being the first person I want to tell
+                    everything to.</p>
+            </div>
+            <div class="slide" data-bg="#72243e">
+                <p>Whatever comes next, you have me. Always. Even when you're angry at me. Especially then.</p>
+                <p style="margin-top:20px;font-size:17px">Your best friend forever, and permanent opponent,</p>
+                <div class="sig">Jatin</div><button class="btn" id="more" onclick="toMain()">There's more
+                    &#8594;</button>
+            </div>
+            <div class="tz" id="tzL"></div>
+            <div class="tz" id="tzR"></div>
+            <div class="shint" id="shint">tap right to continue</div>
+        </div>
+    </div>
+
+    <div id="main">
+        <h2>Things that make you, you</h2>
+        <div class="hint2">tap each card</div>
+        <div class="grid">
+            <div class="flip">
+                <div class="inner">
+                    <div class="face front"><small>&#10047;</small>Pretty</div>
+                    <div class="face back">Yes. Now don't let it go to your head.</div>
+                </div>
+            </div>
+            <div class="flip">
+                <div class="inner">
+                    <div class="face front"><small>&#9733;</small>Witty</div>
+                    <div class="face back">Your comebacks arrive before I finish my sentence.</div>
+                </div>
+            </div>
+            <div class="flip">
+                <div class="inner">
+                    <div class="face front"><small>&#9889;</small>Short tempered</div>
+                    <div class="face back">Fire outside, soft centre inside.</div>
+                </div>
+            </div>
+            <div class="flip">
+                <div class="inner">
+                    <div class="face front"><small>&#9787;</small>Annoying</div>
+                    <div class="face back">At a professional, award-winning level.</div>
+                </div>
+            </div>
+            <div class="flip">
+                <div class="inner">
+                    <div class="face front"><small>&#9829;</small>Kind</div>
+                    <div class="face back">The one that matters most. You never lose it.</div>
+                </div>
+            </div>
+            <div class="flip">
+                <div class="inner">
+                    <div class="face front"><small>&#9819;</small>Provider</div>
+                    <div class="face back">Your family is lucky. You're stronger than you know.</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>Quick question</h2>
+        <div class="hint2">answer honestly</div>
+        <div class="card">
+            <div class="q">Who is more annoying?</div>
+            <div class="btns">
+                <button class="pb" id="bN">Nahid</button>
+                <button class="pb" id="bJ">Jatin</button>
+            </div>
+            <div id="pollMsg"></div>
+        </div>
+
+        <h2>A little secret</h2>
+        <div class="hint2">scratch with your finger</div>
+        <div class="scratch" id="scBox">
+            <div class="secret"><b>You're stuck with me.</b>Forever. No refunds, no exchanges.</div>
+            <canvas id="sc"></canvas>
+        </div>
+
+        <h2>Open when...</h2>
+        <div class="hint2">for later, whenever you need them</div>
+        <div class="ow">
+            <div class="owh">...you're angry at me <span>+</span></div>
+            <div class="owb">You're probably right. (Screenshot this, it'll never happen again.) Take your time, shout
+                if you need to, then come back. I'll still be here, already planning the next argument.</div>
+        </div>
+        <div class="ow">
+            <div class="owh">...you're sad <span>+</span></div>
+            <div class="owb">You've survived every hard day so far, including the ones nobody saw. This one too. Text
+                me. You don't even have to explain, just send a full stop and I'll know.</div>
+        </div>
+        <div class="ow">
+            <div class="owh">...you're tired of carrying everything <span>+</span></div>
+            <div class="owb">You're allowed to rest. Being the strong one doesn't mean being the only one. Hand me some
+                of it, even if it's just the complaining part.</div>
+        </div>
+        <div class="ow">
+            <div class="owh">...you miss our fights <span>+</span></div>
+            <div class="owb">Open WhatsApp. Say something wrong on purpose. I'll take it from there.</div>
+        </div>
+
+        <h2>Friendship stats</h2>
+        <div class="grid" style="margin-top:16px">
+            <div class="stat"><span>Years together</span>
+                <div>6</div>
+            </div>
+            <div class="stat"><span>Days we didn't talk</span>
+                <div>Almost 0</div>
+            </div>
+            <div class="stat"><span>Arguments Jatin won</span>
+                <div>Maybe 3</div>
+            </div>
+            <div class="stat"><span>Hugs sent today</span>
+                <div id="hugCount">0</div>
+            </div>
+        </div>
+
+        <h2>Send a hug</h2>
+        <div class="hint2">press and hold the heart</div>
+        <div class="hold" id="hold">
+            <div class="fill" id="fill"></div>
+            <div class="hicon">&#9829;</div>
+        </div>
+        <div id="hugMsg"></div>
+
+        <div class="center"><button class="btn pink" onclick="replay()">Read the letter again</button></div>
+        <div class="end">Here's to many more years of fighting, laughing,<br>and having each other's
+            back.<br><br>&mdash; J</div>
+    </div>
+
+    <script>
+        function buzz(p) { if (navigator.vibrate) navigator.vibrate(p) }
+        function center(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] }
+        function burst(x, y, n) {
+            for (var i = 0; i < n; i++) {
+                var s = document.createElement('span'); s.className = 'burst'; s.innerHTML = '&#9829;';
+                s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.fontSize = (14 + Math.random() * 18) + 'px';
+                var a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 130;
+                s.style.setProperty('--x', Math.cos(a) * d + 'px'); s.style.setProperty('--y', Math.sin(a) * d - 60 + 'px');
+                document.body.appendChild(s); (function (el) { setTimeout(function () { el.remove() }, 1500) })(s);
+            }
+        }
+
+        var bg = document.getElementById('bg');
+        function floatHeart() {
+            var h = document.createElement('span'); h.className = 'fh'; h.innerHTML = '&#9829;';
+            h.style.left = Math.random() * 100 + '%'; h.style.fontSize = (12 + Math.random() * 18) + 'px';
+            h.style.animationDuration = (7 + Math.random() * 6) + 's'; h.style.opacity = .4 + Math.random() * .5;
+            bg.appendChild(h); setTimeout(function () { h.remove() }, 14000);
+        }
+        setInterval(floatHeart, 900); for (var i = 0; i < 6; i++)setTimeout(floatHeart, i * 300);
+
+        var opened = false;
+        function openEnv() {
+            if (opened) return; opened = true; buzz(30);
+            document.getElementById('env').classList.add('open');
+            setTimeout(function () { document.getElementById('start').style.display = 'none'; startStory() }, 1500);
+        }
+
+        var slides = document.querySelectorAll('.slide'), story = document.getElementById('story'), barsBox = document.getElementById('bars'), cur = 0;
+        slides.forEach(function () { var b = document.createElement('div'); b.className = 'bar'; b.innerHTML = '<i></i>'; barsBox.appendChild(b) });
+        var bars = barsBox.querySelectorAll('.bar i');
+        function show(i) {
+            if (i < 0) i = 0; if (i >= slides.length) return; cur = i;
+            slides.forEach(function (s, j) { s.classList.toggle('on', j === i) });
+            bars.forEach(function (b, j) { b.style.width = j <= i ? '100%' : '0' });
+            story.style.background = slides[i].dataset.bg;
+            document.getElementById('shint').style.display = i === 0 ? 'block' : 'none';
+        }
+        function startStory() { story.style.display = 'flex'; show(0) }
+        document.getElementById('tzR').addEventListener('click', function () { if (cur < slides.length - 1) { show(cur + 1); buzz(10) } });
+        document.getElementById('tzL').addEventListener('click', function () { show(cur - 1) });
+
+        var scInit = false;
+        function toMain() {
+            story.style.display = 'none';
+            document.getElementById('main').style.display = 'block';
+            window.scrollTo(0, 0); buzz([40, 30, 40]);
+            burst(window.innerWidth / 2, window.innerHeight / 3, 20);
+            if (!scInit) { initScratch(); scInit = true }
+        }
+        function replay() { document.getElementById('main').style.display = 'none'; window.scrollTo(0, 0); startStory() }
+
+        document.querySelectorAll('.flip').forEach(function (f) { f.addEventListener('click', function () { f.classList.toggle('on'); buzz(10) }) });
+        document.querySelectorAll('.ow').forEach(function (o) { o.addEventListener('click', function () { o.classList.toggle('on') }) });
+
+        var dodges = 0, bJ = document.getElementById('bJ'), pm = document.getElementById('pollMsg');
+        var lines = ['Nice try.', 'Nope.', 'Too slow.', 'Okay fine, you can press it now.'];
+        bJ.addEventListener('pointerdown', function (e) {
+            e.preventDefault();
+            if (dodges < 4) {
+                dodges++; buzz(20);
+                bJ.style.left = (Math.random() * 55) + '%'; bJ.style.top = (Math.random() * 55) + 'px';
+                pm.textContent = lines[dodges - 1];
+            } else { pm.innerHTML = 'Fine. We\'re both annoying.<br>That\'s exactly why it works.' }
+        });
+        document.getElementById('bN').addEventListener('click', function (e) {
+            pm.innerHTML = 'Correct answer. Thank you for your honesty.<br>(You\'re still my favourite annoying person.)';
+            buzz([30, 30, 30]); var c = center(e.currentTarget); burst(c[0], c[1], 14);
+        });
+
+        function initScratch() {
+            var c = document.getElementById('sc'), box = document.getElementById('scBox');
+            var w = box.offsetWidth, h = box.offsetHeight, r = window.devicePixelRatio || 1;
+            c.width = w * r; c.height = h * r; c.style.width = w + 'px'; c.style.height = h + 'px';
+            var x = c.getContext('2d'); x.scale(r, r);
+            x.fillStyle = '#e98aa9'; x.fillRect(0, 0, w, h);
+            x.fillStyle = '#fff'; x.font = '500 18px Poppins, sans-serif'; x.textAlign = 'center';
+            x.fillText('scratch here \u2665', w / 2, h / 2 + 6);
+            x.globalCompositeOperation = 'destination-out';
+            var down = false, moves = 0, done = false;
+            function draw(e) {
+                var b = c.getBoundingClientRect();
+                x.beginPath(); x.arc(e.clientX - b.left, e.clientY - b.top, 24, 0, Math.PI * 2); x.fill();
+                if (++moves % 8 === 0) check();
+            }
+            function check() {
+                if (done) return;
+                var d = x.getImageData(0, 0, c.width, c.height).data, cl = 0, tot = 0;
+                for (var i = 3; i < d.length; i += 64) { tot++; if (d[i] === 0) cl++ }
+                if (cl / tot > 0.45) { done = true; c.style.opacity = 0; buzz([50, 40, 80]); var p = center(box); burst(p[0], p[1], 18); setTimeout(function () { c.style.display = 'none' }, 600) }
+            }
+            c.addEventListener('pointerdown', function (e) { down = true; c.setPointerCapture(e.pointerId); draw(e) });
+            c.addEventListener('pointermove', function (e) { if (down) draw(e) });
+            c.addEventListener('pointerup', function () { down = false });
+            c.addEventListener('pointercancel', function () { down = false });
+        }
+
+        var hold = document.getElementById('hold'), fill = document.getElementById('fill'), hugs = 0, raf = null, st = 0, busy = false;
+        var hm = ['Hug delivered.', 'Another one, okay.', 'Jatin is blushing now.', 'Hug overload.', 'Unlimited hugs unlocked.'];
+        function loop(t) {
+            var p = Math.min((t - st) / 1200, 1);
+            fill.style.height = p * 100 + '%'; hold.style.transform = 'scale(' + (1 + p * .1) + ')';
+            hold.classList.toggle('full', p > .55);
+            if (p < 1) { raf = requestAnimationFrame(loop) } else { done() }
+        }
+        function done() {
+            busy = true; raf = null; hugs++;
+            document.getElementById('hugCount').textContent = hugs;
+            document.getElementById('hugMsg').textContent = hm[Math.min(hugs - 1, hm.length - 1)];
+            buzz([60, 40, 60, 40, 120]); var c = center(hold); burst(c[0], c[1], 22);
+            setTimeout(reset, 700);
+        }
+        function reset() {
+            if (raf) { cancelAnimationFrame(raf); raf = null }
+            fill.style.height = '0'; hold.style.transform = 'scale(1)'; hold.classList.remove('full'); busy = false;
+        }
+        hold.addEventListener('pointerdown', function (e) {
+            e.preventDefault(); if (busy) return;
+            st = performance.now(); raf = requestAnimationFrame(loop); buzz(15);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { hold.addEventListener(ev, function () { if (!busy) reset() }) });
+        hold.addEventListener('contextmenu', function (e) { e.preventDefault() });
+    </script>
+</body>
+
+</html>
